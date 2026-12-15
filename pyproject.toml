@@ -1,0 +1,30 @@
+[project]
+name = "snipdrift"
+version = "0.1.0"
+description = "Extracts code blocks from READMEs and docs, checks that referenced commands, APIs and files still exist and that snippets parse, and reports drift. For open-source maintainers whose examples silently rot; no maintained cross-language equivalent found."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["snipdrift*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
