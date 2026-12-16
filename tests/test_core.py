@@ -92,3 +92,32 @@ def test_parse_code_blocks_triple_tilde() -> None:
         assert blocks[1]["code"] == "print('tilde')\n"
     finally:
         test_path.unlink()
+
+
+def test_parse_code_blocks_nested_fences() -> None:
+    """Test parsing of nested code fences (e.g. 4-backtick fence containing 3-backtick fence)."""
+    readme_content = (
+        "Outer block with 4 backticks containing inner 3-backtick code block:\n\n"
+        "````markdown\n"
+        "Here is an example markdown snippet:\n"
+        "```python\n"
+        "print('hello inner')\n"
+        "```\n"
+        "````\n"
+    )
+    test_path = pathlib.Path("tests/tmp_readme_nested.md")
+    test_path.write_text(readme_content, encoding="utf-8")
+
+    try:
+        blocks = parse_code_blocks(test_path)
+        assert len(blocks) == 1
+        assert blocks[0]["language"] == "markdown"
+        assert blocks[0]["code"] == (
+            "Here is an example markdown snippet:\n"
+            "```python\n"
+            "print('hello inner')\n"
+            "```\n"
+        )
+    finally:
+        test_path.unlink()
+
