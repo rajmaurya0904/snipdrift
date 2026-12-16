@@ -2,7 +2,7 @@
 
 **Extracts code blocks from READMEs and docs, checks that referenced commands, APIs and files still exist and that snippets parse, and reports drift. For open-source maintainers whose examples silently rot; no maintained cross-language equivalent found.**
 
-<!-- THE PROBLEM: 2-3 concrete lines on the annoying thing this removes. -->
+Maintainers often include code examples in README files, but over time those snippets can become outdated or broken. Snipdrift automatically extracts the code blocks, verifies that the referenced commands, APIs, and files still exist, and checks that the snippets parse correctly. It reports any drift so you can keep your documentation accurate.
 
 ## Example
 
