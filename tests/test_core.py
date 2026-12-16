@@ -67,3 +67,28 @@ def test_parse_code_blocks_multiple_fences_same_language() -> None:
         assert blocks[1]["code"] == "y = 2\n"
     finally:
         test_path.unlink()
+
+
+def test_parse_code_blocks_triple_tilde() -> None:
+    readme_content = (
+        "Tilde block:\n\n"
+        "~~~\n"
+        "echo tilde\n"
+        "~~~\n\n"
+        "Tilde with language:\n\n"
+        "~~~python\n"
+        "print('tilde')\n"
+        "~~~\n"
+    )
+    test_path = pathlib.Path("tests/tmp_readme_tilde.md")
+    test_path.write_text(readme_content, encoding="utf-8")
+
+    try:
+        blocks = parse_code_blocks(test_path)
+        assert len(blocks) == 2
+        assert blocks[0]["language"] == ""
+        assert blocks[0]["code"] == "echo tilde\n"
+        assert blocks[1]["language"] == "python"
+        assert blocks[1]["code"] == "print('tilde')\n"
+    finally:
+        test_path.unlink()
